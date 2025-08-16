@@ -9,7 +9,9 @@ import { Badge } from './components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './components/ui/select';
 import { Checkbox } from './components/ui/checkbox';
-import { Users, Brain, MessageCircle, Calendar, Star, Plus, X, Search, UserCheck } from 'lucide-react';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './components/ui/dialog';
+import { ScrollArea } from './components/ui/scroll-area';
+import { Users, Brain, MessageCircle, Calendar, Star, Plus, X, Search, UserCheck, Eye, Send, Clock, MapPin, Briefcase } from 'lucide-react';
 import './App.css';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
