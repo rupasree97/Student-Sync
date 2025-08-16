@@ -20,6 +20,11 @@ function App() {
   const [matches, setMatches] = useState([]);
   const [loading, setLoading] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState(null);
+  const [showProfileModal, setShowProfileModal] = useState(false);
+  const [showChatModal, setShowChatModal] = useState(false);
+  const [chatPartner, setChatPartner] = useState(null);
+  const [chatMessages, setChatMessages] = useState([]);
+  const [newMessage, setNewMessage] = useState('');
 
   // Registration form state
   const [formData, setFormData] = useState({
