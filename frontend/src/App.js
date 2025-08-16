@@ -757,6 +757,272 @@ function App() {
           </TabsContent>
         </Tabs>
       </main>
+
+      {/* Profile Modal */}
+      <Dialog open={showProfileModal} onOpenChange={setShowProfileModal}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          {selectedStudent && (
+            <>
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold text-slate-800 flex items-center space-x-3">
+                  <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+                    <Users className="h-6 w-6 text-white" />
+                  </div>
+                  <div>
+                    <span>{selectedStudent.name}</span>
+                    <p className="text-sm text-slate-500 font-normal">{selectedStudent.email}</p>
+                  </div>
+                </DialogTitle>
+              </DialogHeader>
+              
+              <div className="space-y-6">
+                {selectedStudent.bio && (
+                  <div>
+                    <h3 className="text-lg font-semibold text-slate-800 mb-2">About</h3>
+                    <p className="text-slate-600 bg-slate-50 p-4 rounded-lg">{selectedStudent.bio}</p>
+                  </div>
+                )}
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  {selectedStudent.skills && selectedStudent.skills.length > 0 && (
+                    <div>
+                      <h3 className="text-lg font-semibold text-slate-800 mb-3 flex items-center space-x-2">
+                        <Brain className="h-5 w-5" />
+                        <span>Skills & Expertise</span>
+                      </h3>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedStudent.skills.map(skill => (
+                          <Badge key={skill} className="bg-blue-100 text-blue-700 px-3 py-1">
+                            {skill}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {selectedStudent.interests && selectedStudent.interests.length > 0 && (
+                    <div>
+                      <h3 className="text-lg font-semibold text-slate-800 mb-3 flex items-center space-x-2">
+                        <Star className="h-5 w-5" />
+                        <span>Interests</span>
+                      </h3>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedStudent.interests.map(interest => (
+                          <Badge key={interest} className="bg-purple-100 text-purple-700 px-3 py-1">
+                            {interest}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {selectedStudent.working_style && (
+                  <div>
+                    <h3 className="text-lg font-semibold text-slate-800 mb-3 flex items-center space-x-2">
+                      <Briefcase className="h-5 w-5" />
+                      <span>Working Preferences</span>
+                    </h3>
+                    <div className="grid md:grid-cols-3 gap-4">
+                      {selectedStudent.working_style.preferred_location && (
+                        <div className="bg-slate-50 p-4 rounded-lg">
+                          <div className="flex items-center space-x-2 mb-2">
+                            <MapPin className="h-4 w-4 text-slate-600" />
+                            <span className="text-sm font-medium text-slate-600">Location</span>
+                          </div>
+                          <p className="text-slate-800 capitalize">{selectedStudent.working_style.preferred_location}</p>
+                        </div>
+                      )}
+                      {selectedStudent.working_style.preferred_time && (
+                        <div className="bg-slate-50 p-4 rounded-lg">
+                          <div className="flex items-center space-x-2 mb-2">
+                            <Clock className="h-4 w-4 text-slate-600" />
+                            <span className="text-sm font-medium text-slate-600">Time</span>
+                          </div>
+                          <p className="text-slate-800 capitalize">{selectedStudent.working_style.preferred_time}</p>
+                        </div>
+                      )}
+                      {selectedStudent.working_style.project_type && (
+                        <div className="bg-slate-50 p-4 rounded-lg">
+                          <div className="flex items-center space-x-2 mb-2">
+                            <Calendar className="h-4 w-4 text-slate-600" />
+                            <span className="text-sm font-medium text-slate-600">Project Type</span>
+                          </div>
+                          <p className="text-slate-800 capitalize">{selectedStudent.working_style.project_type}</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {selectedStudent.availability && selectedStudent.availability.length > 0 && (
+                  <div>
+                    <h3 className="text-lg font-semibold text-slate-800 mb-3">Weekly Availability</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedStudent.availability.map(day => (
+                        <Badge key={day} variant="outline" className="border-green-300 text-green-700">
+                          {day}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {selectedStudent.personality_scores && (
+                  <div>
+                    <h3 className="text-lg font-semibold text-slate-800 mb-3 flex items-center space-x-2">
+                      <Brain className="h-5 w-5" />
+                      <span>Personality Profile</span>
+                    </h3>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="bg-slate-50 p-4 rounded-lg">
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-sm font-medium text-slate-600">Social Energy</span>
+                          <span className="text-sm text-slate-800">{selectedStudent.personality_scores.introvert_extrovert}/5</span>
+                        </div>
+                        <div className="w-full bg-slate-200 rounded-full h-2">
+                          <div 
+                            className="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full" 
+                            style={{ width: `${(selectedStudent.personality_scores.introvert_extrovert / 5) * 100}%` }}
+                          />
+                        </div>
+                        <div className="flex justify-between text-xs text-slate-500 mt-1">
+                          <span>Introvert</span>
+                          <span>Extrovert</span>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-slate-50 p-4 rounded-lg">
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-sm font-medium text-slate-600">Leadership Style</span>
+                          <span className="text-sm text-slate-800">{selectedStudent.personality_scores.leader_collaborator}/5</span>
+                        </div>
+                        <div className="w-full bg-slate-200 rounded-full h-2">
+                          <div 
+                            className="bg-gradient-to-r from-green-500 to-blue-500 h-2 rounded-full" 
+                            style={{ width: `${(selectedStudent.personality_scores.leader_collaborator / 5) * 100}%` }}
+                          />
+                        </div>
+                        <div className="flex justify-between text-xs text-slate-500 mt-1">
+                          <span>Collaborator</span>
+                          <span>Leader</span>
+                        </div>
+                      </div>
+
+                      <div className="bg-slate-50 p-4 rounded-lg">
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-sm font-medium text-slate-600">Work Approach</span>
+                          <span className="text-sm text-slate-800">{selectedStudent.personality_scores.structured_flexible}/5</span>
+                        </div>
+                        <div className="w-full bg-slate-200 rounded-full h-2">
+                          <div 
+                            className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full" 
+                            style={{ width: `${(selectedStudent.personality_scores.structured_flexible / 5) * 100}%` }}
+                          />
+                        </div>
+                        <div className="flex justify-between text-xs text-slate-500 mt-1">
+                          <span>Structured</span>
+                          <span>Flexible</span>
+                        </div>
+                      </div>
+
+                      <div className="bg-slate-50 p-4 rounded-lg">
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-sm font-medium text-slate-600">Thinking Style</span>
+                          <span className="text-sm text-slate-800">{selectedStudent.personality_scores.analytical_creative}/5</span>
+                        </div>
+                        <div className="w-full bg-slate-200 rounded-full h-2">
+                          <div 
+                            className="bg-gradient-to-r from-indigo-500 to-purple-500 h-2 rounded-full" 
+                            style={{ width: `${(selectedStudent.personality_scores.analytical_creative / 5) * 100}%` }}
+                          />
+                        </div>
+                        <div className="flex justify-between text-xs text-slate-500 mt-1">
+                          <span>Analytical</span>
+                          <span>Creative</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Chat Modal */}
+      <Dialog open={showChatModal} onOpenChange={setShowChatModal}>
+        <DialogContent className="max-w-2xl max-h-[80vh] flex flex-col">
+          {chatPartner && (
+            <>
+              <DialogHeader>
+                <DialogTitle className="text-xl font-bold text-slate-800 flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center">
+                    <MessageCircle className="h-5 w-5 text-white" />
+                  </div>
+                  <div>
+                    <span>Chat with {chatPartner.name}</span>
+                    <p className="text-sm text-slate-500 font-normal">
+                      {matches.find(m => m.student.student_id === chatPartner.student_id)?.compatibility_score}% compatibility match
+                    </p>
+                  </div>
+                </DialogTitle>
+              </DialogHeader>
+              
+              <div className="flex-1 flex flex-col space-y-4">
+                {/* Chat Messages */}
+                <ScrollArea className="flex-1 h-96 p-4 bg-slate-50 rounded-lg">
+                  <div className="space-y-4">
+                    {chatMessages.map(message => (
+                      <div key={message.id} className={`flex ${message.sender === 'You' ? 'justify-end' : 'justify-start'}`}>
+                        <div className={`max-w-xs px-4 py-2 rounded-lg ${
+                          message.sender === 'You' 
+                            ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white' 
+                            : 'bg-white text-slate-800 border border-slate-200'
+                        }`}>
+                          <p className="text-sm">{message.message}</p>
+                          <p className="text-xs opacity-70 mt-1">
+                            {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </ScrollArea>
+
+                {/* Message Input */}
+                <div className="flex space-x-2 pt-4 border-t border-slate-200">
+                  <Input
+                    value={newMessage}
+                    onChange={(e) => setNewMessage(e.target.value)}
+                    placeholder="Type your message..."
+                    className="flex-1"
+                    onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
+                  />
+                  <Button 
+                    onClick={sendMessage}
+                    className="bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600"
+                  >
+                    <Send className="h-4 w-4" />
+                  </Button>
+                </div>
+
+                {/* Connection Info */}
+                <div className="bg-green-50 p-3 rounded-lg border border-green-200">
+                  <div className="flex items-center space-x-2 text-sm text-green-700">
+                    <Users className="h-4 w-4" />
+                    <span>
+                      You're connected! Based on your compatibility score, you both share interests in{' '}
+                      {chatPartner.interests?.slice(0, 2).join(' and ') || 'similar projects'}.
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
