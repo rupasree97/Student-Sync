@@ -723,13 +723,22 @@ function App() {
                           </div>
 
                           <div className="flex space-x-3 mt-6 pt-4 border-t border-slate-200">
-                            <Button size="sm" className="flex-1 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white">
+                            <Button 
+                              size="sm" 
+                              className="flex-1 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white"
+                              onClick={() => openChat(match)}
+                            >
                               <MessageCircle className="h-4 w-4 mr-2" />
                               Start Chat
                             </Button>
-                            <Button size="sm" variant="outline" className="flex-1 border-slate-300 hover:bg-slate-50">
-                              <Users className="h-4 w-4 mr-2" />
-                              View Full Profile
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="flex-1 border-slate-300 hover:bg-slate-50"
+                              onClick={() => openProfile(match.student)}
+                            >
+                              <Eye className="h-4 w-4 mr-2" />
+                              View Profile
                             </Button>
                           </div>
                         </CardContent>
