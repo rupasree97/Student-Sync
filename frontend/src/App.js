@@ -67,6 +67,50 @@ function App() {
 
   const daysOfWeek = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
+  // Chat functionality
+  const openChat = (partner) => {
+    setChatPartner(partner);
+    setShowChatModal(true);
+    // Initialize with some demo messages
+    setChatMessages([
+      {
+        id: 1,
+        sender: partner.name,
+        message: `Hi! I saw we're a ${matches.find(m => m.student.student_id === partner.student_id)?.compatibility_score}% match. Would love to collaborate!`,
+        timestamp: new Date(Date.now() - 5 * 60 * 1000)
+      }
+    ]);
+  };
+
+  const sendMessage = () => {
+    if (newMessage.trim()) {
+      const message = {
+        id: chatMessages.length + 1,
+        sender: 'You',
+        message: newMessage,
+        timestamp: new Date()
+      };
+      setChatMessages([...chatMessages, message]);
+      setNewMessage('');
+      
+      // Simulate partner response
+      setTimeout(() => {
+        const response = {
+          id: chatMessages.length + 2,
+          sender: chatPartner.name,
+          message: "That sounds great! When would be a good time to start working together?",
+          timestamp: new Date()
+        };
+        setChatMessages(prev => [...prev, response]);
+      }, 2000);
+    }
+  };
+
+  const openProfile = (student) => {
+    setSelectedStudent(student);
+    setShowProfileModal(true);
+  };
+
   useEffect(() => {
     fetchStudents();
   }, []);
